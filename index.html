@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>molprops</title>
+<meta name="description" content="Quickly estimate physical properties from SMILES, in your own browser.">
+<link rel="icon" href="web/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="web/vendor/katex/katex.css">
+<link rel="stylesheet" href="web/css/molprops.css">
+<link rel="stylesheet" href="web/css/app.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript>This page needs JavaScript: it runs molprops in the browser.</noscript>
+<script type="module">
+// a browser can keep old copies of some scripts, which do not fit the new ones: check them all, then start
+const files = ['app', 'config', 'equations', 'examples', 'markdown', 'properties', 'python', 'session', 'ui', 'units', 'worker',
+	'views/docs', 'views/fitting', 'views/molecule', 'views/overview', 'views/switcher', 'views/turning-box'];
+const check = (file) => fetch(`web/js/${file}.js`, { cache: 'no-cache' }).then((answer) => answer.arrayBuffer());
+Promise.allSettled(files.map(check)).then(() => import('./web/js/app.js'));
+</script>
+</body>
+</html>

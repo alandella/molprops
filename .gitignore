@@ -1,0 +1,15 @@
+# kept on this computer, never in the repository
+# local/: the Claude Design mock-up and other drafts
+local/
+tests/
+
+# Python
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# editor
+.vscode/*
+!.vscode/settings.json

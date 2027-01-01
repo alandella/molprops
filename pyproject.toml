@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molprops"
+dynamic = ["version"]
+description = "Quick property estimator: databank values and group-contribution estimates from a SMILES string"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "LicenseRef-PolyForm-Strict-1.0.0"
+license-files = ["LICENSE"]
+authors = [
+	{ name = "Andrea Giuseppe Landella" },
+]
+dependencies = [
+	"chemicals>=1.5.2",
+	"numpy",
+	"rdkit",
+	"scipy",
+	"thermo>=0.6.1",
+	"ugropy>=3.2.6",
+]
+classifiers = [
+	"Programming Language :: Python :: 3",
+	"Operating System :: OS Independent",
+	"Intended Audience :: Science/Research",
+	"Topic :: Scientific/Engineering :: Chemistry",
+]
+
+# the version is VERSION in src/molprops/constants.py
+[tool.setuptools.dynamic]
+version = { attr = "molprops.constants.VERSION" }
+
+# src layout: only the molprops package
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["molprops*"]

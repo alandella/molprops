@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>molprops</title>
+	<style>
+		.dark{color:#0027A4}
+		.light{color:#7F93D1}
+		.letter{fill:none;stroke:currentColor;stroke-width:5}
+		@media (prefers-color-scheme: dark){.dark{color:#8FA6F5}.light{color:#D3DBF7}}
+	</style>
+	<path id="hexagon" class="dark" fill="currentColor" d="M7.75,16.00L15.26,3.00L48.74,3.00L56.25,16.00L51.05,16.00L46.15,7.50L17.85,7.50L12.95,16.00ZM7.75,48.00L15.26,61.00L48.74,61.00L56.25,48.00L51.05,48.00L46.15,56.50L17.85,56.50L12.95,48.00Z"/>
+	<rect id="letter-o" class="dark letter" x="4.5" y="21.5" width="12.5" height="21" rx="6.25"/>
+	<path id="letter-p" class="light letter" d="M26.5 45V21.5H32.5a6.25 6.25 0 0 1 0 12.5H26.5"/>
+	<path id="letter-s" class="dark letter" d="M58.8 25C57.4 22.6 55.3 21.5 52.8 21.5C49.4 21.5 47 23.6 47 26.6C47 29.6 49.2 30.9 53 32C57 33.1 59.3 34.6 59.3 37.5C59.3 40.6 56.7 42.5 53 42.5C50.2 42.5 47.8 41.4 46.2 39.2"/>
+</svg>

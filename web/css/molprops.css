@@ -1,0 +1,811 @@
+/* molprops: page styles shared by Overview, Molecule, Fitting and Docs */
+/* page width shared by every page, the header and the footer: 1400 + 40 px for the wider unit boxes + 145 px for the Est Method labels on one line */
+:root {
+	--page-max: 1585px;
+}
+body {
+	margin: 0;
+	background: #F5F6FA;
+}
+a {
+	color: #0027A4;
+}
+a:hover {
+	color: #001A73;
+}
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+	outline: 2px solid #0027A4;
+	outline-offset: 2px;
+}
+
+/* data tables */
+.t {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: clip;
+	border: 1px solid #D6DBE8;
+	border-radius: 10px;
+	background: #FFFFFF;
+}
+.t th,
+.t td {
+	padding: 8px 10px;
+	border-bottom: 1px solid #E7EAF2;
+	text-align: left;
+	font-size: 13px;
+	vertical-align: middle;
+}
+.t thead th {
+	background: #EEF1F8;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #4A5168;
+	font-weight: 600;
+}
+.t tbody tr:last-child th,
+.t tbody tr:last-child td {
+	border-bottom: none;
+}
+
+/* data-table cells (Molecule) */
+.t th.c-prop {
+	font-weight: 600;
+	white-space: nowrap;
+}
+/* rows named in the EstimateWarning banner: same amber as the banner */
+.t tr:has(> .is-warn) > th,
+.t tr:has(> .is-warn) > td {
+	background: #FFF6E5;
+}
+.t th.c-prop.is-warn {
+	color: #5C3D00;
+}
+.t td.c-key {
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 13px;
+	color: #4A5168;
+	white-space: nowrap;
+}
+.t td.c-num,
+.t td.c-t,
+.t td.c-est {
+	text-align: right;
+	font-family: 'IBM Plex Mono', monospace;
+}
+.t td.c-t {
+	color: #4A5168;
+}
+.t td.c-est {
+	font-weight: 600;
+}
+.t td.is-data {
+	background: #E2F4E8;
+	color: #0F5130;
+}
+.t td.c-src {
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 12px;
+}
+.t td.c-unitless {
+	color: #4A5168;
+}
+.t td.c-unitless > span {
+	display: flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 5px;
+} /* lines up with the dropdown text */
+.na {
+	color: #9AA1B5;
+}
+.t a.mlink,
+.t a.mlink:hover {
+	color: #0027A4;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.t select.unit {
+	width: 100%;
+	min-height: 32px;
+	padding: 0 4px;
+	border: 1px solid #B8C0D6;
+	border-radius: 6px;
+	font: inherit;
+	font-size: 12px;
+	background: #FFFFFF;
+	color: #141A2E;
+}
+/* Molecule data-table columns, the same in every table: Property has what the others leave, 224 of 1168 px. Est Method holds its longest label,
+   PRZEDZIECKI_SRIDHAR+LETSOU_STIEL (231 px), and the +N button, 14 px from the label and from the 118 px unit box */
+.t.data {
+	table-layout: fixed;
+	min-width: 1160px;
+}
+.t.data thead th {
+	box-sizing: border-box;
+}
+.t.data thead th:nth-child(2),
+.t.data thead th:nth-child(3) {
+	width: 69px;
+}
+.t.data thead th:nth-child(4) {
+	width: 79px;
+}
+.t.data thead th:nth-child(5),
+.t.data thead th:nth-child(6),
+.t.data thead th:nth-child(7) {
+	width: 98px;
+}
+.t.data thead th:nth-child(8) {
+	width: 293px;
+}
+.t.data thead th:nth-child(9) {
+	width: 138px;
+}
+.t td.c-method {
+	padding-right: 4px;
+}
+.c-method > span {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	white-space: nowrap;
+}
+
+/* collapsible table sections (Molecule) */
+summary.sec {
+	list-style: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 36px;
+	cursor: pointer;
+	border-radius: 6px;
+	user-select: none;
+}
+summary.sec::-webkit-details-marker {
+	display: none;
+}
+summary.sec .chev {
+	transition: transform 0.15s ease;
+	transform: rotate(-90deg);
+	flex: none;
+}
+details[open] > summary.sec .chev {
+	transform: rotate(0deg);
+}
+details[open] > summary.sec {
+	margin-bottom: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+	summary.sec .chev {
+		transition: none;
+	}
+}
+
+/* building blocks of every page */
+.card {
+	background: #FFFFFF;
+	border: 1px solid #D6DBE8;
+	border-radius: 12px;
+	padding: 20px;
+	box-sizing: border-box;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 16px;
+	border-radius: 8px;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s;
+}
+.btn-primary,
+.btn-primary:hover {
+	background: #0027A4;
+	color: #FFFFFF;
+	border: none;
+}
+.btn-primary:hover {
+	background: #001A73;
+}
+.btn-secondary,
+.btn-secondary:hover {
+	background: #FFFFFF;
+	color: #141A2E;
+	border: 1px solid #B8C0D6;
+}
+.btn-secondary:hover {
+	background: #F5F6FA;
+	border-color: #7F8AA8;
+}
+.btn-quiet,
+.btn-quiet:hover {
+	background: #F5F6FA;
+	color: #141A2E;
+	border: 1px solid #D6DBE8;
+}
+.btn-quiet:hover {
+	background: #EEF1F8;
+	border-color: #B8C0D6;
+}
+.btn-soft,
+.btn-soft:hover {
+	background: #E8ECF8;
+	color: #001A73;
+	border: 1px solid rgba(0, 26, 115, 0.3);
+	font-size: 14px;
+}
+.btn-soft:hover {
+	background: #D6DBE8;
+}
+/* the +N button of Est Method, and the pop-up it opens */
+.more {
+	flex: none;
+	width: 34px;
+	height: 24px;
+	padding: 0;
+	border-radius: 12px;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.t.methods {
+	flex: none;
+}
+.t.methods td {
+	height: 32px;
+	white-space: nowrap;
+}
+.t.methods .c-pick {
+	text-align: center;
+}
+.c-pick input {
+	display: block;
+	width: 16px;
+	height: 16px;
+	margin: 0 auto;
+	accent-color: #0027A4;
+	cursor: pointer;
+}
+.t.methods .is-used td {
+	background: #E8ECF8;
+}
+.t.methods .is-ref td {
+	background: #F5F6FA;
+	color: #4A5168;
+}
+.t.methods .badge {
+	margin-left: 10px;
+	background: #0027A4;
+	color: #FFFFFF;
+	font-family: 'IBM Plex Sans', sans-serif;
+	font-size: 11px;
+}
+/* GitHub's own dark button colours and hover */
+.btn-github,
+.btn-github:hover {
+	background: #212830;
+	color: #F0F6FC;
+	border: 1px solid #3D444D;
+}
+.btn-github:hover {
+	background: #262C36;
+}
+/* sizes: 14 px text for side-panel actions, 34 px for plot controls, square for icons */
+.btn-sm {
+	gap: 6px;
+	padding: 0 14px;
+	font-size: 14px;
+	font-weight: 500;
+}
+.btn-compact {
+	min-height: 34px;
+	height: 34px;
+}
+.btn-icon {
+	width: 44px;
+	padding: 0;
+}
+.btn-icon.btn-compact {
+	width: 34px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.btn {
+		transition: none;
+	}
+}
+.step {
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 12px;
+	font-weight: 600;
+	color: #0027A4;
+}
+.step > span {
+	font-weight: 400;
+}
+.mono {
+	font-family: 'IBM Plex Mono', monospace;
+}
+.code {
+	position: relative;
+}
+.code pre {
+	margin: 0;
+	padding: 6px 8px;
+	border: 8px solid #10162B;
+	background: #10162B;
+	color: #E4E8F5;
+	border-radius: 10px;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	white-space: pre;
+	overflow-x: auto;
+}
+/* a thin rounded slider without arrows; Firefox has only the two standard properties */
+.code pre::-webkit-scrollbar {
+	height: 10px;
+}
+.code pre::-webkit-scrollbar-track {
+	background: transparent;
+}
+.code pre::-webkit-scrollbar-thumb {
+	border: 2px solid transparent;
+	border-radius: 5px;
+	background: #46527A content-box;
+}
+.code pre::-webkit-scrollbar-thumb:hover {
+	background-color: #8FA2E6;
+}
+@supports not selector(::-webkit-scrollbar) {
+	.code pre {
+		scrollbar-width: thin;
+		scrollbar-color: #46527A transparent;
+	}
+}
+.code-in pre {
+	padding-right: 48px;
+}
+.code .k {
+	color: #8FA2E6;
+}
+.code .s {
+	color: #F2C27B;
+}
+.code .c {
+	color: #7F8AA8;
+}
+.code button {
+	position: absolute;
+	right: 10px;
+	bottom: 10px;
+	width: 34px;
+	height: 34px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid #2E3858;
+	border-radius: 8px;
+	background: #1A2240;
+	color: #C9D0E2;
+	cursor: pointer;
+}
+
+/* headings, notes and labels repeated across pages */
+.h-md {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+}
+.h-lg {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 600;
+}
+.note {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #4A5168;
+}
+.hint {
+	font-size: 12px;
+	color: #4A5168;
+}
+.lbl {
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 12px;
+	color: #4A5168;
+}
+/* read-only value box on the Molecule card */
+.ro {
+	margin: 0;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	padding: 0 12px;
+	border: 1px solid #D6DBE8;
+	border-radius: 8px;
+	background: #F5F6FA;
+	box-sizing: border-box;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 14px;
+}
+/* Fitting: status badges, small plot-range fields, monospace table cells */
+.badge {
+	display: inline;
+	padding: 2px 8px;
+	border-radius: 999px;
+	line-height: 1;
+	font-size: 12px;
+	font-weight: 600;
+}
+.badge-ok {
+	background: #E2F4E8;
+	color: #0F5130;
+}
+.badge-warn {
+	background: #FFF0D6;
+	color: #7A4B00;
+}
+.fld {
+	border: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.fld legend {
+	font-size: 12px;
+	font-weight: 600;
+	color: #4A5168;
+	margin-bottom: 4px;
+}
+.in-sm {
+	min-height: 34px;
+	padding: 0 8px;
+	border: 1px solid #B8C0D6;
+	border-radius: 6px;
+	background: #FFFFFF;
+	color: inherit;
+	text-align: right;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+.t .m-th {
+	font-family: 'IBM Plex Mono', monospace;
+	font-weight: 500;
+}
+.t .m-num {
+	text-align: right;
+	font-family: 'IBM Plex Mono', monospace;
+}
+/* Docs sidebar; the hover colour stays put, as before */
+.side-link,
+.side-link:hover {
+	display: block;
+	padding: 7px 10px 7px 0;
+	color: #141A2E;
+	text-decoration: none;
+	font-size: 14px;
+}
+.side-link.sub {
+	padding-left: 22px;
+}
+.side-link[aria-current='true'],
+.side-link[aria-current='true']:hover {
+	border-radius: 6px;
+	background: #E8ECF8;
+	color: #001A73;
+	font-weight: 600;
+}
+/* a category opens its list of properties by sliding it down; grid rows animate from 0 to the list's height */
+.side-link.side-cat {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	border: none;
+	background: none;
+	font: inherit;
+	font-size: 14px;
+	text-align: left;
+	cursor: pointer;
+}
+.side-cat .chev {
+	flex: none;
+	transform: rotate(-90deg);
+	transition: transform 0.25s ease;
+}
+.side-cat[aria-expanded='true'] .chev {
+	transform: none;
+}
+.acc {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.3s ease;
+}
+.acc.open {
+	grid-template-rows: 1fr;
+}
+.acc > div {
+	min-height: 0;
+	overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+	.acc,
+	.side-cat .chev {
+		transition: none;
+	}
+}
+/* Docs article, rendered from docs/estimate.md */
+.doc h1 {
+	margin: 0;
+	font-size: 30px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+.doc p {
+	margin: 0;
+}
+.doc a {
+	color: #0027A4;
+	text-underline-offset: 2px;
+}
+.doc .katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 2px 0;
+}
+.doc ol,
+.doc ul {
+	margin: 0;
+	padding-left: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.doc-cat {
+	font-size: 13px;
+	color: #4A5168;
+}
+.doc-note {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 14px 16px;
+	border: 1px solid #D6DBE8;
+	border-radius: 10px;
+	background: #F5F6FA;
+	font-size: 14px;
+	line-height: 1.6;
+}
+.doc-labels {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 6px;
+}
+/* Overview: numbered steps */
+.num {
+	flex: none;
+	width: 26px;
+	height: 26px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: #E8ECF8;
+	color: #001A73;
+	font-size: 12px;
+	font-weight: 600;
+}
+.pybox {
+	border: 1px solid #D6DBE8;
+	border-radius: 10px;
+	background: #F5F6FA;
+	overflow: hidden;
+}
+.pybox-h {
+	padding: 6px 14px;
+	border-bottom: 1px solid #D6DBE8;
+	background: #E8ECF8;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #001A73;
+	font-weight: 600;
+}
+.pybox pre {
+	margin: 0;
+	padding: 12px 14px;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	color: #141A2E;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.pybox .c {
+	color: #6B7390;
+}
+.pybox-in {
+	padding: 8px 14px;
+	border-top: 1px solid #D6DBE8;
+	background: #FFFFFF;
+	font-size: 13px;
+	line-height: 1.5;
+}
+/* Molecule: T [K] cells of the temperature-dependent rows */
+.t.data td.c-t {
+	padding-left: 4px;
+	padding-right: 4px;
+}
+.t.data td.c-t > span {
+	padding-right: 6px;
+}
+.t-in {
+	width: 100%;
+	min-height: 32px;
+	padding: 0 5px;
+	border: 1px solid #B8C0D6;
+	border-radius: 6px;
+	background: #FFFFFF;
+	color: #141A2E;
+	text-align: right;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 12px;
+	box-sizing: border-box;
+}
+/* warning and error boxes: a click opens the whole message in a pop-up */
+.msg {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 12px 14px;
+	border: 1px solid #F0D29A;
+	border-radius: 10px;
+	background: #FFF6E5;
+	color: #5C3D00;
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.5;
+	text-align: left;
+	cursor: pointer;
+}
+.msg > svg {
+	flex: none;
+	margin-top: 1px;
+	color: #A66A00;
+}
+.msg > span {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+.msg.is-err {
+	border-color: #EDB9B9;
+	background: #FDF0F0;
+	color: #7A1A1A;
+}
+.msg.is-err > svg {
+	color: #B3261E;
+}
+button.badge {
+	border: none;
+	font-family: inherit;
+	cursor: pointer;
+}
+.tip {
+	position: relative;
+}
+.tip::after {
+	content: 'Click for more';
+	position: absolute;
+	right: 0;
+	bottom: calc(100% + 6px);
+	z-index: 5;
+	padding: 4px 8px;
+	border-radius: 6px;
+	background: #141A2E;
+	color: #FFFFFF;
+	font-family: 'IBM Plex Sans', system-ui, sans-serif;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.4;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.12s ease;
+}
+.tip:hover::after,
+.tip:focus-visible::after {
+	opacity: 1;
+}
+.msg-text {
+	margin: 0;
+	max-height: 50vh;
+	overflow: auto;
+	padding: 14px 16px;
+	border: 1px solid #D6DBE8;
+	border-radius: 10px;
+	background: #F5F6FA;
+	color: #141A2E;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 13px;
+	line-height: 1.6;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	user-select: text;
+	cursor: text;
+}
+/* Fitting: two by two boxes under the plot */
+.quad {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+	gap: 20px;
+	align-items: start;
+}
+.quad > div {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.quad-h {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+}
+.t.stat td,
+.t.stat th {
+	padding-left: 8px;
+	padding-right: 8px;
+	height: 20px;
+}
+.t.stat td {
+	font-size: 12px;
+}
+.t tr.is-sel > th,
+.t tr.is-sel > td {
+	background: #E8ECF8;
+	color: #001A73;
+	font-weight: 600;
+}
+.quad > .fill .code {
+	flex: 1;
+}
+.quad > .fill .code pre {
+	height: 100%;
+	box-sizing: border-box;
+}
+.msg.tip::after {
+	bottom: auto;
+	top: calc(100% + 6px);
+}
