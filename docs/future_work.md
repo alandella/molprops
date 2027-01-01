@@ -1,6 +1,6 @@
 # molprops - Future developments
 
-Features to consider, most of them after v0.1.0. Done, and no longer listed: the functional groups, the groups of a molecule, the method behind a fit and the second methods.
+Features to consider after v0.1.0, the first release. Already in v0.1.0, and no longer listed: the functional groups, the groups of a molecule, the method behind a fit, the second methods for `mu_g`, `k_l` and `k_g`, and the correction of the critical temperature of phenanthrene.
 
 | # | Feature | Gives | Size |
 |---|---|---|---|
@@ -10,8 +10,9 @@ Features to consider, most of them after v0.1.0. Done, and no longer listed: the
 | 3.3 | [Enthalpy of combustion](#33-enthalpy-of-combustion) | A new property, `Dh0_c` | Medium |
 | 3.4 | [Wilson-Jasperson](#34-critical-constants-by-wilson-jasperson) | A better `T_c` without Joback groups | Medium |
 | 3.5 | [Precedence of the methods](#35-precedence-of-abdulelah-gani-and-joback) | Fewer large errors, changed numbers | Study first |
+| - | [Mixtures](mixtures.md) | Properties of mixtures, planned for v0.2.0 | Large |
 
-Also: the [comparison with `thermo`](#2-comparison-with-thermo-for-pure-components) behind section 3, the [integration requirements](#4-integration-requirements), and a [databank error to report](#5-additional-findings).
+Also: the [comparison with `thermo`](#2-comparison-with-thermo-for-pure-components) behind section 3, the [integration requirements](#4-integration-requirements), and a [databank error](#5-additional-findings) that `molprops` already works around.
 
 ## Contents
 
@@ -82,7 +83,7 @@ Read-only audit of 2026-12-27, before the features listed as done above: `molpro
 - **Transport:** all but `mu_l` had only one method; `sigma` still has one.
 - **Derived:** missing are the solubility parameter, the Prandtl number and the kinematic viscosity (`mu_l` and `mu_g` are dynamic).
 
-**Out of scope:** mixtures (equations of state, flash, activity models, UNIFAC groups, PPR78), electrolytes, reactions.
+**Out of scope of this comparison:** electrolytes, reactions, and mixtures (equations of state, flash, activity models, UNIFAC groups, PPR78), which are planned separately in [mixtures.md](mixtures.md).
 
 ### 2.2 Performance of the candidate methods
 
@@ -120,7 +121,7 @@ Constants: a random part of the IUPAC table; Wilson-Jasperson also uses the meas
 
 ## 3. Proposed additions
 
-They add a row to the table, or change numbers. Each is described by its row, its methods in order of preference (`->` leads to the next one), its accuracy, its limitations and its open points, as far as they are known. A new row needs: `PROPERTIES`, a `_calc_` method, `properties.js` (name, unit, search aliases), docs and tests. The CSV check of `test.py` counts the rows by itself.
+They add a row to the table, or change numbers. Each is described by its row, its methods in order of preference (`->` leads to the next one), its accuracy, its limitations and its open points, as far as they are known. A new row needs: `PROPERTIES`, a `_calc_` method, `properties.js` (name, unit, search aliases), docs and tests.
 
 ### 3.1 Enthalpy of fusion
 
@@ -176,17 +177,20 @@ They add a row to the table, or change numbers. Each is described by its row, it
 ## 4. Integration requirements
 
 - **Package and page stay apart:** every method in `src/molprops`; the page only shows it.
-- **`tests/test.py`:** its checks are never relaxed. New ones are added for each feature: no groups (argon), no `T_nb`, above `T_c`, a phase that does not exist.
+- **Tests:** the existing checks are never relaxed. New ones are added for each feature: no groups (argon), no `T_nb`, above `T_c`, a phase that does not exist.
 - **Estimates stay pure:** never adjusted to the measured value of the same property.
 - **Licences:** `thermo`, `chemicals`, `ugropy`, `fluids` and `pulp` are MIT, `rdkit` and `pandas` BSD: no conflict with the PolyForm Strict licence of `molprops`.
 - **Weight:** no new package, on the desktop or in the browser. The first use of `thermo.functional_groups` takes about 0.6 s.
 - **Names:** `thermo` writes `Tc`, `Hfus`, `Cpg`; `molprops` keeps `T_c`, `Dh_fus`, `Cp_ig`, with those of `thermo` as search aliases of the page. `delta` is a new public name: settle it before the release that has it.
-- **`.github/workflows/pages.yml`:** not to be created.
 
 ---
 
 ## 5. Additional findings
 
-**A wrong critical temperature in `chemicals`.** Its IUPAC table gives 0.869 K for phenanthrene (CAS 85-01-8), instead of 869 K. Corrected in `molprops`: a $T_c$ below 3 K is skipped (`T_C_MIN`), and the next source is used, 873.1 K from `PSRK`. Among the compounds with at least three measured sources of $T_c$ or $P_c$, it is the only one whose first source is far from the others. For $v_c$, hydrazine and tetrafluorohydrazine differ too (source `PSRK`).
+**A wrong critical temperature in `chemicals`.** Its IUPAC table gives 0.869 K for phenanthrene (CAS 85-01-8), instead of 869 K.
 
-To do: report it to [`chemicals`](https://github.com/CalebBell/chemicals/issues).
+- **In `molprops`:** corrected in v0.1.0. A $T_c$ below 3 K is skipped (`T_C_MIN`), and the next source is used: 873.1 K, from `PSRK`.
+- **In `chemicals`:** still wrong in 1.5.2. A correction is proposed in [pull request 115](https://github.com/CalebBell/chemicals/pull/115), open on 1 January 2027, so there is nothing left to report.
+- **After a release of `chemicals` with the correction:** the value becomes 869 K, from `IUPAC`, without changes to `molprops`. `T_C_MIN` can stay as a safeguard.
+
+**Other compounds.** Among those with at least three measured sources of $T_c$ or $P_c$, phenanthrene is the only one whose first source is far from the others. For $v_c$, hydrazine and tetrafluorohydrazine differ too (source `PSRK`): these are not corrected.
