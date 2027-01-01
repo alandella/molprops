@@ -7,7 +7,7 @@ import { TurningBox } from './turning-box.js';
 
 // the number of properties, from the same list as the table
 const COUNT = Object.keys(PROPERTIES).length;
-const PIP = ['pip install molprops  # not on PyPI yet'];
+const PIP = ['pip install molprops'];
 // the quick start of the package: an example to copy, not a result
 const START = [
 	'from molprops import Molecule',
